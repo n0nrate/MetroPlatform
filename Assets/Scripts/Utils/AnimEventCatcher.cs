@@ -1,20 +1,23 @@
 using UnityEngine;
 
-public class AnimEventCatcher : MonoBehaviour
+namespace MetroPlatform
 {
-    [SerializeField] private PlayerAttack _playerAttack;
-    void Start()
-    {
+   public class AnimEventCatcher : MonoBehaviour
+   {
+       [SerializeField] private PlayerAttack _playerAttack;
+       void Start()
+       {
         
-    }
+       }
 
-    public void AnimEvent()
-    {
-        _playerAttack.Attack();
-    }
+       public void AnimEvent()
+       {
+            _playerAttack.Attack();
+       }
 
-    public void AnimFinished()
-    {
+        public void AnimFinished()
+       {
         
-    }
-}
+       }
+   }
+} 

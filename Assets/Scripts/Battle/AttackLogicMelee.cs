@@ -7,7 +7,7 @@ using static UnityEngine.RuleTile.TilingRuleOutput;
 namespace MetroPlatform
 {
     [CreateAssetMenu(fileName = "AttackLogicMelee new", menuName = "Scriptable Objects/Attack")]
-    public class AttackLogicMelee : ScriptableObject
+    public class AttackLogicMelee : DebuggableScriptableObject
     {
         [SerializeField] public float Damage = 5f;
 
@@ -16,7 +16,7 @@ namespace MetroPlatform
 
         private void OnValidate()
         {
-            AnimAttackParamHash = Animator.StringToHash("AttackPunch");
+            AnimAttackParamHash = Animator.StringToHash(AnimAttackName);
         }
 
         public void Attack(Collider2D collider, ContactFilter2D contactFilter, float distance)
@@ -28,7 +28,7 @@ namespace MetroPlatform
 
             foreach (var hit in raycastHits)
             {
-                Debug.Log($"PlayerAttack.Attack hit: {hit.transform.name}");
+                ConditDebugLog($"PlayerAttack.Attack hit: {hit.transform.name}");
                 if (hit.transform.TryGetComponent<IDamageable>(out IDamageable dmgTarget))
                 {
                     dmgTarget.ReceiveDamage(Damage);

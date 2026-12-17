@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df8c3a45d70abea4dadf5e6ab2573ec4, type: 3}
   m_Name: AttackLogicMelee Strong
   m_EditorClassIdentifier: Assembly-CSharp::AttackLogicMelee
-  Damage: 5
+  Damage: 10
   AnimAttackParamHash: -1048419971
   AnimAttackName: AttackPunch

@@ -1,10 +1,9 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace MetroPlatform
 {
-    public class PlayerMovement : MonoBehaviour
+    public class PlayerMovement : DebuggableMonoBehaviour
     {
         [Header("Movement Settings")]
         [SerializeField] private float _walkSpeed = 6f;
@@ -41,7 +40,7 @@ namespace MetroPlatform
         [SerializeField] private Transform _visuals;
         [SerializeField] private Animator _animator;
         [SerializeField] private Rigidbody2D _rigidbody;
-        [SerializeField] private BoxCollider2D _groundCheckColl;
+        [SerializeField] private Collider2D _groundCheckColl;
 
         private static readonly int AnimVelocityX = Animator.StringToHash("VelocityX");
         private static readonly int AnimJumping = Animator.StringToHash("Jumping");
@@ -64,12 +63,17 @@ namespace MetroPlatform
         private void InitializeTimers()
         {
             _timerJump = new TimerCountdown(_jumpTimeTotal, "_timerJump");
-            _timerJump.Debugging = true;
+            _timerJump.Debugging = Debugging;
             _timerFall = new TimerCountdown(999f, "_timerFall");
             _timerCoyoteTime = new TimerCountdown(_coyoteTimeTotal, "_timerCoyoteTime");
 
             _timerJump.TimerStart += () =>
+            {
+                if (_timerFall.IsRunning)
+                    _timerFall.Stop();
+
                 _animator.SetBool(AnimJumping, _timerJump.IsRunning);
+            };
             _timerJump.TimerStop += () =>
             {
                 _timerFall.Start();
@@ -109,7 +113,7 @@ namespace MetroPlatform
             {
                 if (timer.IsRunning)
                 {
-                    Debug.Log($"Timer {timer.Name} is Running");
+                    ConditDebugLog($"Timer {timer.Name} is Running");
                     timer.Tick(Time.deltaTime);
                 }
             }
@@ -140,10 +144,19 @@ namespace MetroPlatform
         {
             _moveHorizontal = FixedMove(_inputAxisX);
 
+            if (!_grounded && !_timerJump.IsRunning && !_timerFall.IsRunning)
+                _timerFall.Start();
+
             if (_timerJump.IsRunning)
+            {
                 _moveVertical = FixedJump();
+                ConditDebugLog($"_moveVertical {_moveVertical}");
+            }
             else if (_timerFall.IsRunning)
+            {
                 _moveVertical = FixedFall();
+                ConditDebugLog($"_moveVertical {_moveVertical}");
+            }
 
             ChangeTimersState();
 
@@ -178,19 +191,18 @@ namespace MetroPlatform
             if (_timerFall.IsRunning && _grounded)
                 _timerFall.Stop();
 
-            if (_timerJump.IsRunning && _grounded && _timerJump.Progress > 0.5f)
+            if (_timerJump.IsRunning && _grounded && _timerJump.Progress > 0.3f)
                 _timerJump.Stop();
         }
 
         private void Flip(float inputAxisX)
         {
-            if (inputAxisX != 0)
-    
-                if (inputAxisX > 0)
-                
-                    transform.localEulerAngles = Vector3.zero;                
-                else              
-                    transform.localEulerAngles = new Vector3(0, -180, 0);                            
+            if (inputAxisX == 0) return;
+
+            if (inputAxisX > 0)
+                transform.localEulerAngles = Vector3.zero;
+            else
+                transform.localEulerAngles = new Vector3(0, -180, 0);
         }
 
         private bool Grounded()
@@ -210,9 +222,7 @@ namespace MetroPlatform
 
         private void Animate()
         {
-            _animator.SetFloat(AnimVelocityX, Math.Abs(_inputAxisX));
-            _animator.SetBool(AnimJumping, _timerJump.IsRunning);
-            _animator.SetBool(AnimFalling, _timerFall.IsRunning);
+            _animator.SetFloat(AnimVelocityX, Mathf.Abs(_inputAxisX));
         }
     }
 }

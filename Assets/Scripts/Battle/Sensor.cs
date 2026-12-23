@@ -6,16 +6,25 @@ namespace MetroPlatform
     public class Sensor : DebuggableMonoBehaviour
     {
         [SerializeField] private Collider2D _collider;
+
         [SerializeField] private UnityEvent _activated;
+
+        void Start()
+        {
+        }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            ConditDebugLog("Sensor OnTriggerEnter2D");
+            if (Debugging)
+                Debug.Log($"Sensor OnTriggerEnter2D");
 
             var damageable = other.GetComponent<IDamageable>();
+
             if (damageable != null)
             {
-                ConditDebugLog($"Sensor damageable: {damageable.GetType()}");
+                if (Debugging)
+                    Debug.Log($"Sensor damageable: {damageable.GetType().ToString()}");
+
                 _activated.Invoke();
             }
         }

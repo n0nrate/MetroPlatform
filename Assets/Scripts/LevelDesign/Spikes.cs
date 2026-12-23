@@ -1,25 +1,30 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace MetroPlatform
 {
     public class Spikes : DebuggableMonoBehaviour
     {
-        [SerializeField] private float damage = 10f;
+        [FormerlySerializedAs("damage")]
+        [SerializeField] private float _damage = 10f;
 
-        void Start()
+        private void Start()
         {
         }
 
-        void OnTriggerEnter2D(Collider2D other)
+        private void OnTriggerEnter2D(Collider2D other)
         {
+            if (Debugging)
+                Debug.Log($"Spikes OnTriggerEnter2D");
+
             var damageable = other.GetComponent<IDamageable>();
 
             if (damageable != null)
             {
                 if (Debugging)
-                    Debug.Log("Spikes OnTriggerEnter2D");
+                    Debug.Log($"Spikes damageable: {damageable.GetType().ToString()}");
 
-                damageable.ReceiveDamage(damage);
+                damageable.ReceiveDamage(_damage);
             }
         }
     }

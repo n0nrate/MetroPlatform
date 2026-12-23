@@ -675,7 +675,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MetroPlatform.Spikes
   Debugging: 1
-  damage: 10
+  _damage: 10
 --- !u!61 &19961584
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -767,8 +767,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1446745547
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 248337985, guid: fc125cd2b902af1428138adb4c7f6ec4, type: 3}

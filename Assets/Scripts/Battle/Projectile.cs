@@ -32,7 +32,12 @@ namespace MetroPlatform
 
             if (direction.x > 0)
                 transform.localEulerAngles = Vector3.zero;
-            else
+            else if (direction.x < 0)
+                transform.localEulerAngles = new Vector3(0, -180, 0);
+
+            if (direction.y > 0)
+                transform.localEulerAngles = Vector3.zero;
+            else if (direction.y < 0)
                 transform.localEulerAngles = new Vector3(0, -180, 0);
 
             if (colliderSpawner != null)
@@ -41,14 +46,18 @@ namespace MetroPlatform
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            ConditDebugLog("Projectile OnTriggerEnter2D");
+            if (Debugging)
+                Debug.Log($"Projectile OnTriggerEnter2D");
+
             _speed = 0f;
             _selfDestruction.enabled = true;
 
             var damageable = other.GetComponent<IDamageable>();
             if (damageable != null)
             {
-                ConditDebugLog($"Projectile damageable: {damageable.GetType()}");
+                if (Debugging)
+                    Debug.Log($"Projectile damageable: {damageable.GetType().ToString()}");
+
                 damageable.ReceiveDamage(_damage);
             }
         }
